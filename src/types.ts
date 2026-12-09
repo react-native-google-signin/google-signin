@@ -150,3 +150,29 @@ export type NoSavedCredentialFound = {
   type: 'noSavedCredentialFound';
   data: null;
 };
+
+/**
+ * The response object when the user signs in successfully.
+ *
+ * @group Original Google sign in
+ * */
+export type SignInSuccessResponse = {
+  type: 'success';
+  /**
+   * The user details.
+   * */
+  data: User;
+};
+
+/**
+ * @group Original Google sign in
+ * */
+export type SignInResponse = SignInSuccessResponse | CancelledResponse;
+
+/**
+ * The response object for calling `signInSilently`. Either the user details are available (without user interaction) or there was no saved credential found.
+ * @group Original Google sign in
+ * */
+export type SignInSilentlyResponse =
+  | SignInSuccessResponse
+  | NoSavedCredentialFound;

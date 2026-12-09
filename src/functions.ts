@@ -2,12 +2,10 @@ import type {
   CancelledResponse,
   NativeModuleError,
   NoSavedCredentialFound,
-} from './types';
-import type {
   SignInResponse,
   SignInSilentlyResponse,
   SignInSuccessResponse,
-} from './signIn/GoogleSignin';
+} from './types';
 
 /**
  * TypeScript helper to check if an object has the `code` property.
