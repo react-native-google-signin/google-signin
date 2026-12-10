@@ -4,6 +4,8 @@ import type {
   GetTokensResponse,
   HasPlayServicesParams,
   SignInParams,
+  SignInResponse,
+  SignInSilentlyResponse,
   User,
 } from '../types';
 import { statusCodes } from '../errors/errorCodes.web';
@@ -22,7 +24,7 @@ function throwNotImplementedError(): never {
   throw e;
 }
 
-async function signIn(_options: SignInParams = {}): Promise<User> {
+async function signIn(_options: SignInParams = {}): Promise<SignInResponse> {
   throwNotImplementedError();
 }
 
@@ -37,12 +39,14 @@ function configure(_options: ConfigureParams): void {
   logNotImplementedError();
 }
 
-async function addScopes(_options: AddScopesParams): Promise<User | null> {
+async function addScopes(
+  _options: AddScopesParams,
+): Promise<SignInResponse | null> {
   logNotImplementedError();
   return null;
 }
 
-async function signInSilently(): Promise<User> {
+async function signInSilently(): Promise<SignInSilentlyResponse> {
   throwNotImplementedError();
 }
 

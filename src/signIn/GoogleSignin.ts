@@ -1,12 +1,13 @@
 import { Platform } from 'react-native';
 import {
   AddScopesParams,
-  CancelledResponse,
   ConfigureParams,
   GetTokensResponse,
   HasPlayServicesParams,
-  NoSavedCredentialFound,
   SignInParams,
+  SignInResponse,
+  SignInSilentlyResponse,
+  SignInSuccessResponse,
   User,
 } from '../types';
 import { NativeModule } from '../spec/NativeGoogleSignin';
@@ -32,24 +33,6 @@ function configure(options: ConfigureParams = {}): void {
 
   configPromise = NativeModule.configure(options);
 }
-
-/**
- * The response object when the user signs in successfully.
- *
- * @group Original Google sign in
- * */
-export type SignInSuccessResponse = {
-  type: 'success';
-  /**
-   * The user details.
-   * */
-  data: User;
-};
-
-/**
- * @group Original Google sign in
- * */
-export type SignInResponse = SignInSuccessResponse | CancelledResponse;
 
 async function signIn(options: SignInParams = {}): Promise<SignInResponse> {
   await configPromise;
@@ -116,14 +99,6 @@ async function addScopes(
     return signInSilently();
   }
 }
-
-/**
- * The response object for calling `signInSilently`. Either the user details are available (without user interaction) or there was no saved credential found.
- * @group Original Google sign in
- * */
-export type SignInSilentlyResponse =
-  | SignInSuccessResponse
-  | NoSavedCredentialFound;
 
 async function signInSilently(): Promise<SignInSilentlyResponse> {
   try {
